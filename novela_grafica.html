@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Eco del Sótano | Cómic Interactivo de Terror</title>
+    <!-- Tailwind CSS para utilidades de layout responsivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuentes de Google: Bangers/Creepster para títulos de cómic y Special Elite para narración -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Special+Elite&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Estilos personalizados para estética de cómic de terror */
+        :root {
+            --bg-dark: #0a0a0c;
+            --paper-bg: #141418;
+            --ink-border: #e5e5e5;
+            --accent-blood: #b91c1c;
+            --accent-blood-hover: #dc2626;
+            --caption-bg: #fef3c7;
+            --caption-text: #111827;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 50% 0%, #1f1414 0%, transparent 60%),
+                radial-gradient(#262626 1px, transparent 1px);
+            background-size: 100% 100%, 24px 24px;
+            color: #f3f4f6;
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .font-comic-title {
+            font-family: 'Bangers', cursive;
+            letter-spacing: 0.08em;
+        }
+
+        .font-narration {
+            font-family: 'Special Elite', monospace;
+        }
+
+        /* Contenedor principal que simula una página de cómic */
+        .comic-page {
+            background-color: var(--paper-bg);
+            border: 5px solid var(--ink-border);
+            box-shadow: 10px 10px 0px #000000, 0 0 40px rgba(185, 28, 28, 0.15);
+            position: relative;
+        }
+
+        /* Marco de la viñeta */
+        .comic-panel {
+            border: 4px solid #000000;
+            outline: 2px solid #d4d4d8;
+            position: relative;
+            overflow: hidden;
+            background-color: #050505;
+        }
+
+        /* Imágenes reales dentro de las viñetas */
+        .comic-panel img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Cuadro de narración clásico de cómic */
+        .narration-box {
+            background-color: var(--caption-bg);
+            color: var(--caption-text);
+            border: 3px solid #000000;
+            box-shadow: 5px 5px 0px #000000;
+            position: relative;
+        }
+
+        /* Etiqueta superior del cuadro de narración */
+        .narration-tag {
+            background-color: var(--accent-blood);
+            color: #ffffff;
+            border: 2px solid #000000;
+            font-size: 0.7rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            font-weight: 800;
+        }
+
+        /* Botones de decisión con estilo viñeta/cómic */
+        .choice-btn {
+            border: 3px solid #000000;
+            box-shadow: 4px 4px 0px #000000;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.2s ease;
+        }
+
+        .choice-btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px #000000;
+        }
+
+        .choice-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px #000000;
+        }
+
+        /* Animación sutil de transición de escena */
+        @keyframes panelFadeIn {
+            from { opacity: 0; transform: scale(0.98); filter: brightness(0.4); }
+            to { opacity: 1; transform: scale(1); filter: brightness(1); }
+        }
+
+        .animate-panel {
+            animation: panelFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Efecto halftone (trama de cómic) sobre las viñetas */
+        .halftone-overlay {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 0);
+            background-size: 4px 4px;
+            pointer-events: none;
+        }
+
+        /* Efecto sutil de grano oscuro (ruido SVG) en el fondo */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 40;
+            opacity: 0.06;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Animación progresiva (fade-in escalonado) para las viñetas */
+        @keyframes panelReveal {
+            0% { opacity: 0; transform: translateY(14px) scale(0.97); filter: brightness(0.45); }
+            100% { opacity: 1; transform: translateY(0) scale(1); filter: brightness(1); }
+        }
+
+        .panel-animate {
+            opacity: 0;
+            animation: panelReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Animación dinámica para las onomatopeyas flotantes */
+        @keyframes sfxPop {
+            0% { transform: scale(0.4) rotate(-14deg); opacity: 0; }
+            65% { transform: scale(1.12) rotate(5deg); opacity: 1; }
+            100% { transform: scale(1) rotate(3deg); opacity: 1; }
+        }
+
+        .sfx-dynamic {
+            opacity: 0;
+            animation: sfxPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            text-shadow: 3px 3px 0px #000000, -1px -1px 0px #000000;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center p-4 sm:p-6 md:p-8">
+
+    <!-- Cabecera minimalista de la novela gráfica -->
+    <header class="w-full max-w-2xl text-center mb-4">
+        <div class="inline-block bg-red-900/80 border-2 border-black px-3 py-0.5 text-xs font-bold tracking-widest uppercase text-red-100 mb-2 shadow-md">
+            Edición Interactiva • Capítulo I
+        </div>
+        <h1 class="font-comic-title text-4xl sm:text-5xl text-white drop-shadow-[3px_3px_0px_#b91c1c]">
+            EL ECO DEL SÓTANO
+        </h1>
+        <!-- Contador de finales desbloqueados y botón de reinicio rápido -->
+        <div class="mt-3 flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm font-bold tracking-wider uppercase">
+            <span id="endings-counter" class="bg-zinc-900 border-2 border-zinc-400 text-amber-400 px-3 py-1 shadow-[3px_3px_0px_#000]">
+                FINALES DESBLOQUEADOS (0/6)
+            </span>
+            <button id="audio-toggle-btn" onclick="toggleAudio()" class="bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border-2 border-zinc-400 px-3 py-1 shadow-[3px_3px_0px_#000] transition-colors cursor-pointer">
+                🔇 Sonido OFF
+            </button>
+            <button onclick="openGalleryModal()" class="bg-zinc-800 hover:bg-amber-900 text-amber-200 border-2 border-zinc-400 px-3 py-1 shadow-[3px_3px_0px_#000] transition-colors cursor-pointer">
+                Ver Galería de Finales
+            </button>
+            <button onclick="resetGame()" class="bg-zinc-800 hover:bg-red-900 text-zinc-200 border-2 border-zinc-400 px-3 py-1 shadow-[3px_3px_0px_#000] transition-colors cursor-pointer">
+                Reiniciar partida
+            </button>
+        </div>
+    </header>
+
+    <!-- Contenedor principal: Página de Cómic -->
+    <main class="comic-page w-full max-w-3xl p-4 sm:p-6 rounded-sm">
+        
+        <!-- Barra superior de estado de la página (Número de viñeta / Acto) -->
+        <div class="flex items-center justify-between border-b-2 border-zinc-700 pb-2 mb-4 text-xs sm:text-sm font-bold tracking-wider text-zinc-400 uppercase">
+            <span id="scene-badge">VIÑETA #01</span>
+            <span id="scene-status" class="text-red-500">EN PROGRESO</span>
+        </div>
+
+        <!-- Cuadrícula asimétrica de 2 a 3 viñetas con bordes gruesos -->
+        <div id="panel-grid" class="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 mb-5">
+            <!-- Las viñetas se inyectan dinámicamente según la escena -->
+        </div>
+
+        <!-- Cuadro de texto inferior tipo bocadillo de narración -->
+        <section class="narration-box p-4 sm:p-5 mb-6 rounded-sm">
+            <div id="narration-speaker" class="narration-tag inline-block px-2 py-0.5 mb-2 -mt-7 shadow-sm">
+                NARRADOR
+            </div>
+            <p id="narration-text" class="font-narration text-sm sm:text-base md:text-lg leading-relaxed">
+                Cargando la primera viñeta...
+            </p>
+            <!-- Resumen explicativo del final (solo visible en finales) -->
+            <div id="ending-summary" class="hidden mt-4 pt-3 border-t-2 border-black/20 text-xs sm:text-sm space-y-1.5">
+                <p><strong class="text-red-800 uppercase tracking-wide">Qué pasa:</strong> <span id="ending-summary-what"></span></p>
+                <p><strong class="text-red-800 uppercase tracking-wide">Significado:</strong> <span id="ending-summary-meaning"></span></p>
+            </div>
+        </section>
+
+        <!-- Contenedor de botones de decisión -->
+        <div id="choices-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+            <!-- Los botones se generan dinámicamente desde el JSON -->
+        </div>
+
+        <!-- Botón de reinicio (solo visible en los finales) -->
+        <div id="restart-container" class="hidden mt-4 text-center">
+            <button onclick="playAgain()" class="choice-btn bg-zinc-100 hover:bg-white text-black font-bold uppercase tracking-wider px-6 py-3 rounded-sm w-full sm:w-auto">
+                ↺ Volver a empezar la historia
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Pie de página discreto con botón para inspeccionar el JSON -->
+    <footer class="w-full max-w-3xl mt-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-500">
+        <span>Usa tus decisiones para sobrevivir a los 6 finales posibles.</span>
+        <button onclick="toggleJsonModal()" class="underline hover:text-zinc-300 transition-colors cursor-pointer">
+            Ver estructura JSON de la historia
+        </button>
+    </footer>
+
+    <!-- Modal sencillo para visualizar el objeto JSON (sin usar alert) -->
+    <div id="json-modal" class="fixed inset-0 bg-black/85 hidden items-center justify-center p-4 z-50">
+        <div class="bg-zinc-900 border-4 border-zinc-200 max-w-2xl w-full max-h-[80vh] flex flex-col shadow-2xl">
+            <div class="flex items-center justify-between p-4 border-b border-zinc-700">
+                <h2 class="font-bold text-zinc-100 uppercase tracking-wider text-sm">Objeto JSON de la Historia</h2>
+                <button onclick="toggleJsonModal()" class="text-zinc-400 hover:text-white font-bold text-xl px-2">&times;</button>
+            </div>
+            <pre id="json-viewer" class="p-4 text-xs text-emerald-400 overflow-auto font-mono leading-relaxed"></pre>
+        </div>
+    </div>
+
+    <!-- Modal de Galería de Finales -->
+    <div id="gallery-modal" class="fixed inset-0 bg-black/90 hidden items-center justify-center p-4 z-50">
+        <div class="bg-zinc-900 border-4 border-zinc-200 max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl">
+            <div class="flex items-center justify-between p-4 border-b-2 border-zinc-700">
+                <div>
+                    <h2 class="font-comic-title text-2xl sm:text-3xl text-amber-400 tracking-wider">GALERÍA DE FINALES</h2>
+                    <p id="gallery-progress" class="text-xs text-zinc-400 uppercase tracking-wider">0 de 6 descubiertos</p>
+                </div>
+                <button onclick="closeGalleryModal()" class="text-zinc-400 hover:text-white font-bold text-2xl px-2 cursor-pointer">&times;</button>
+            </div>
+            <div id="gallery-grid" class="p-4 sm:p-6 grid grid-cols-1 sm:grid-cols-2 gap-4 overflow-auto">
+                <!-- Las 6 tarjetas se generan dinámicamente desde localStorage -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_SCENE_KEY = 'eco_sotano_scene';
+        const STORAGE_ENDINGS_KEY = 'eco_sotano_endings';
+        const TOTAL_ENDINGS = 6;
+
+        // Referencias a elementos del DOM
+        const endingsCounterEl = document.getElementById('endings-counter');
+        const badgeEl = document.getElementById('scene-badge');
+        const statusEl = document.getElementById('scene-status');
+        const speakerEl = document.getElementById('narration-speaker');
+        const narrationEl = document.getElementById('narration-text');
+        const endingSummaryEl = document.getElementById('ending-summary');
+        const endingSummaryWhatEl = document.getElementById('ending-summary-what');
+        const endingSummaryMeaningEl = document.getElementById('ending-summary-meaning');
+        const panelGridEl = document.getElementById('panel-grid');
+        const choicesContainer = document.getElementById('choices-container');
+        const restartContainer = document.getElementById('restart-container');
+
+        // Catálogo de los 6 finales para la galería
+        const endingsCatalog = [
+            {
+                id: 'final_bueno',
+                title: 'Amanecer en Silencio',
+                desc: 'Lograste sellar la trampilla y salir de la casa antes del amanecer. El eco se apagó para siempre.',
+                hint: 'Afronta lo que hay tras la pared oculta y decide no bajar sin pruebas.'
+            },
+            {
+                id: 'final_agridulce',
+                title: 'El Precio de la Verdad',
+                desc: 'Descubriste el secreto de la familia y escapaste con vida, pero una parte de ti se quedó en el sótano.',
+                hint: 'Lee la nota del estudio y busca el modo de escapar por el bosque.'
+            },
+            {
+                id: 'final_malo',
+                title: 'Bajo las Tablas',
+                desc: 'Bajaste las escaleras a oscuras. La puerta se cerró a tu espalda y nadie volvió a oírte.',
+                hint: 'Sé imprudente y baja directamente al sótano cuando escuches los golpes.'
+            },
+            {
+                id: 'final_bucle',
+                title: 'Otra Vez las 03:17',
+                desc: 'El reloj retrocede. Vuelves a despertar frente a la puerta del sótano sin recordar cuántas veces has muerto.',
+                hint: 'Sigue el sonido del reloj en el estudio hasta el fondo.'
+            },
+            {
+                id: 'final_locura',
+                title: 'La Risa en la Oscuridad',
+                desc: 'Comprendiste el significado del símbolo grabado en la pared. Ya no quieres salir; el eco ahora es tu voz.',
+                hint: 'Insiste en inspeccionar la pared oculta hasta perder el miedo.'
+            },
+            {
+                id: 'final_secreto',
+                title: 'El Guardián',
+                desc: 'No huiste ni moriste: ocupaste el lugar de quien te llamaba. Ahora tú esperas al próximo visitante.',
+                hint: 'Toma la ruta más profunda desde la nota del estudio y acepta la llave.'
+            }
+        ];
+
+        // Estructura completa de la historia con 6 finales distintos
+        const storyData = {
+            inicio: {
+                badge: 'VIÑETA #01',
+                status: 'EN PROGRESO',
+                speaker: 'NARRADOR',
+                text: 'Son las 03:17 de la madrugada. Tres golpes secos resuenan bajo las tablas del pasillo. Llevas meses viviendo solo en esta casa… y el sótano no tiene ventana.',
+                panels: [
+                    {
+                        span: 'md:col-span-7 aspect-[16/10]',
+                        sfx: '¡TOC! ¡TOC! ¡TOC!',
+                        sfxClass: 'top-3 right-3 text-2xl sm:text-3xl text-red-500',
+                        artwork: `<img src="img_comic/inicio_1.jpeg" alt="Inicio - Viñeta 1">`
+                    },
+                    {
+                        span: 'md:col-span-5 aspect-[4/3]',
+                        sfx: '03:17',
+                        sfxClass: 'bottom-3 left-3 text-xl text-amber-400',
+                        artwork: `<img src="img_comic/inicio_2.jpeg" alt="Inicio - Viñeta 2">`
+                    },
+                    {
+                        span: 'md:col-span-12 aspect-[21/9]',
+                        artwork: `<img src="img_comic/inicio_3.jpeg" alt="Inicio - Viñeta 3">`
+                    }
+                ],
+                choices: [
+                    { text: 'Abrir la puerta del sótano y bajar', next: 'final_malo' },
+                    { text: 'Ignorar los golpes y revisar el estudio', next: 'estudio_nota' }
+                ]
+            },
+            estudio_nota: {
+                badge: 'VIÑETA #02',
+                status: 'EN PROGRESO',
+                speaker: 'PROTAGONISTA',
+                text: 'Sobre el escritorio hay una nota con mi propia letra que no recuerdo haber escrito: "NO ABRAS. MIRA DETRÁS DEL CUADRO O HUYE AL BOSQUE".',
+                panels: [
+                    {
+                        span: 'md:col-span-6 aspect-[4/3]',
+                        sfx: 'CRUUJ...',
+                        sfxClass: 'top-3 left-4 text-2xl text-zinc-300',
+                        artwork: `<img src="img_comic/estudio_nota_1.jpeg" alt="Estudio Nota - Viñeta 1">`
+                    },
+                    {
+                        span: 'md:col-span-6 aspect-[4/3]',
+                        artwork: `<img src="img_comic/estudio_nota_2.jpeg" alt="Estudio Nota - Viñeta 2">`
+                    }
+                ],
+                choices: [
+                    { text: 'Revisar la pared oculta tras el cuadro', next: 'pared_oculta' },
+                    { text: 'Salir corriendo hacia el bosque', next: 'huida_bosque' }
+                ]
+            },
+            pared_oculta: {
+                badge: 'VIÑETA #03',
+                status: 'PELIGRO',
+                speaker: 'NARRADOR',
+                text: 'Al apartar el cuadro encuentras un hueco con una llave oxidada y un símbolo en espiral que parece respirar en la penumbra.',
+                panels: [
+                    {
+                        span: 'md:col-span-6 aspect-[4/3]',
+                        sfx: '¡Zzz...!',
+                        sfxClass: 'top-3 right-3 text-xl text-purple-400',
+                        artwork: `<img src="img_comic/pared_oculta_1.jpeg" alt="Pared Oculta - Viñeta 1">`
+                    },
+                    {
+                        span: 'md:col-span-6 aspect-[4/3]',
+                        artwork: `<img src="img_comic/pared_oculta_2.jpeg" alt="Pared Oculta - Viñeta 2">`
+                    }
+                ],
+                choices: [
+                    { text: 'Sellar la trampilla con la llave y salir', next: 'final_bueno' },
+                    { text: 'Aceptar la llave y bajar como guardián', next: 'final_secreto' },
+                    { text: 'Fijar la vista en la espiral hasta entenderla', next: 'final_locura' }
+                ]
+            },
+            huida_bosque: {
+                badge: 'VIÑETA #04',
+                status: 'HUYENDO',
+                speaker: 'PROTAGONISTA',
+                text: 'La niebla del bosque es espesa. El eco de la casa me sigue entre los árboles, pero el reloj en mi muñeca no avanza… solo retrocede.',
+                panels: [
+                    {
+                        span: 'md:col-span-7 aspect-[16/10]',
+                        sfx: 'TIC... TAC...',
+                        sfxClass: 'top-4 right-5 text-2xl text-amber-300',
+                        artwork: `<img src="img_comic/huida_bosque_1.jpeg" alt="Huida Bosque - Viñeta 1">`
+                    },
+                    {
+                        span: 'md:col-span-5 aspect-[4/3]',
+                        artwork: `<img src="img_comic/huida_bosque_2.jpeg" alt="Huida Bosque - Viñeta 2">`
+                    },
+                    {
+                        span: 'md:col-span-12 aspect-[21/9]',
+                        artwork: `<img src="img_comic/huida_bosque_3.jpeg" alt="Huida Bosque - Viñeta 3">`
+                    }
+                ],
+                choices: [
+                    { text: 'Seguir el sendero hasta la carretera', next: 'final_agridulce' },
+                    { text: 'Detenerse y mirar el reloj', next: 'final_bucle' }
+                ]
+            },
+            final_bueno: {
+                badge: 'FINAL #01',
+                status: 'FINAL BUENO',
+                speaker: 'NARRADOR',
+                text: 'El amanecer tiñe el cielo de gris cálido. Con la trampilla sellada, el eco se apaga por fin. Has sobrevivido.',
+                summaryWhat: 'En lugar de dejarte llevar por el miedo o la curiosidad, buscas pistas, encuentras la llave oxidada detrás del cuadro y la usas para sellar definitivamente la trampilla del sótano.',
+                summaryMeaning: 'Logras salir de la casa antes del amanecer. El eco se apaga para siempre y sobrevives ileso.',
+                isEnding: true,
+                panels: [
+                    {
+                        span: 'md:col-span-6 aspect-[4/3]',
+                        artwork: `<img src="img_comic/final_bueno_1.jpeg" alt="Final Bueno - Viñeta 1">`
+                    },
+                    {
+                        span: 'md:col-span-6 aspect-[4/3]',
+                        sfx: 'FIN',
+                        sfxClass: 'bottom-4 right-6 text-4xl text-emerald-400',
+                        artwork: `<img src="img_comic/final_bueno_2.jpeg" alt="Final Bueno - Viñeta 2">`
+                    }
+                ]
+            },
+            final_agridulce: {
+                badge: 'FINAL #02',
+                status: 'FINAL AGRIDULCE',
+                speaker: 'PROTAGONISTA',
+                text: 'Llegaste a la carretera y el silencio volvió, pero cada noche sientes que dejaste algo esperando bajo la casa.',
+                summaryWhat: 'Tras leer la nota de advertencia en el estudio, decides huir directamente hacia el bosque y sigues el sendero hasta alcanzar la carretera.',
+                summaryMeaning: 'Escapas con vida y vuelves al silencio, pero nunca llegaste a cerrar ni resolver lo que había en el sótano. Te queda la inquietante sensación de que algo sigue ahí abajo esperándote.',
+                isEnding: true,
+                panels: [
+                    {
+                        span: 'md:col-span-6 aspect-[4/3]',
+                        sfx: 'SILENCIO...',
+                        sfxClass: 'top-4 left-6 text-3xl text-amber-300',
+                        artwork: `<img src="img_comic/final_agridulce_1.jpeg" alt="Final Agridulce - Viñeta 1">`
+                    },
+                    {
+                        span: 'md:col-span-6 aspect-[4/3]',
+                        artwork: `<img src="img_comic/final_agridulce_2.jpeg" alt="Final Agridulce - Viñeta 2">`
+                    }
+                ]
+            },
+            final_malo: {
+                badge: 'FINAL #03',
+                status: 'FINAL MALO',
+                speaker: 'NARRADOR',
+                text: 'Bajaste las escaleras a oscuras. La puerta se cerró de golpe arriba… y algo frío te tomó del hombro.',
+                summaryWhat: 'Al escuchar los tres golpes a las 03:17, decides bajar directamente al sótano a oscuras sin investigar antes.',
+                summaryMeaning: 'Es la decisión más imprudente. La puerta se cierra de golpe arriba, quedas atrapado y la presencia fría que golpeaba te atrapa.',
+                isEnding: true,
+                panels: [
+                    {
+                        span: 'md:col-span-6 aspect-[4/3]',
+                        sfx: '¡BAM!',
+                        sfxClass: 'top-4 right-6 text-4xl text-red-600',
+                        artwork: `<img src="img_comic/final_malo_1.jpeg" alt="Final Malo - Viñeta 1">`
+                    },
+                    {
+                        span: 'md:col-span-6 aspect-[4/3]',
+                        artwork: `<img src="img_comic/final_malo_2.jpeg" alt="Final Malo - Viñeta 2">`
+                    }
+                ]
+            },
+            final_bucle: {
+                badge: 'FINAL #04',
+                status: 'BUCLE TEMPORAL',
+                speaker: 'NARRADOR',
+                text: 'El reloj marca 03:17 otra vez. Estás de vuelta frente a la puerta del sótano. Tres golpes secos resuenan bajo las tablas.',
+                summaryWhat: 'Mientras huyes por el bosque, te detienes a mirar tu reloj y te das cuenta de que sus agujas solo retroceden.',
+                summaryMeaning: 'El tiempo se reinicia por completo. Vuelves a aparecer frente a la puerta del sótano a las 03:17, condenado a repetir la misma noche una y otra vez.',
+                isEnding: true,
+                panels: [
+                    {
+                        span: 'md:col-span-6 aspect-[4/3]',
+                        sfx: '03:17',
+                        sfxClass: 'top-4 left-6 text-4xl text-sky-400',
+                        artwork: `<img src="img_comic/final_bucle_1.jpeg" alt="Final Bucle - Viñeta 1">`
+                    },
+                    {
+                        span: 'md:col-span-6 aspect-[4/3]',
+                        artwork: `<img src="img_comic/final_bucle_2.jpeg" alt="Final Bucle - Viñeta 2">`
+                    }
+                ]
+            },
+            final_locura: {
+                badge: 'FINAL #05',
+                status: 'FINAL DE LOCURA',
+                speaker: 'PROTAGONISTA',
+                text: 'La espiral se mueve al ritmo de mi corazón. Ya no necesito salir. Qué risa tan absurda la del miedo…',
+                summaryWhat: 'Al descubrir el hueco detrás del cuadro, te quedas hipnotizado mirando el símbolo en espiral que parece respirar en la penumbra.',
+                summaryMeaning: 'Al intentar comprenderlo, tu mente se quiebra. Pierdes el miedo, aceptas la locura y ya no deseas escapar de la casa.',
+                isEnding: true,
+                panels: [
+                    {
+                        span: 'md:col-span-6 aspect-[4/3]',
+                        sfx: 'JAJAJA...',
+                        sfxClass: 'bottom-4 left-6 text-4xl text-purple-400',
+                        artwork: `<img src="img_comic/final_locura_1.jpeg" alt="Final Locura - Viñeta 1">`
+                    },
+                    {
+                        span: 'md:col-span-6 aspect-[4/3]',
+                        artwork: `<img src="img_comic/final_locura_2.jpeg" alt="Final Locura - Viñeta 2">`
+                    }
+                ]
+            },
+            final_secreto: {
+                badge: 'FINAL #06',
+                status: 'FINAL SECRETO',
+                speaker: 'EL GUARDIÁN',
+                text: 'Tomaste la llave y el eco te reconoció. Ahora tú estás debajo de las tablas, esperando a golpear tres veces para el próximo visitante.',
+                summaryWhat: 'Tomas la llave oxidada detrás del cuadro, pero en lugar de cerrar la trampilla para huir, decides bajar al sótano y aceptar el papel que te ofrece.',
+                summaryMeaning: 'Es el giro principal de la historia: el eco te reconoce y tú pasas a ocupar el lugar de la presencia. Ahora eres tú quien espera bajo las tablas para golpear tres veces al próximo visitante.',
+                isEnding: true,
+                panels: [
+                    {
+                        span: 'md:col-span-6 aspect-[4/3]',
+                        sfx: '¡TOC! ¡TOC! ¡TOC!',
+                        sfxClass: 'top-4 right-6 text-3xl text-amber-400',
+                        artwork: `<img src="img_comic/final_secreto_1.jpeg" alt="Final Secreto - Viñeta 1">`
+                    },
+                    {
+                        span: 'md:col-span-6 aspect-[4/3]',
+                        artwork: `<img src="img_comic/final_secreto_2.jpeg" alt="Final Secreto - Viñeta 2">`
+                    }
+                ]
+            }
+        };
+
+        // --- Sistema de Audio Ambiental (Web Audio API) ---
+        let audioCtx = null;
+        let isAudioOn = false;
+        let droneOsc1 = null;
+        let droneOsc2 = null;
+        let droneGain = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) {
+                    audioCtx = new AudioContext();
+                }
+            }
+        }
+
+        function toggleAudio() {
+            const btn = document.getElementById('audio-toggle-btn');
+            initAudio();
+            if (!audioCtx) return;
+
+            if (!isAudioOn) {
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                droneGain = audioCtx.createGain();
+                droneGain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+                droneGain.connect(audioCtx.destination);
+
+                droneOsc1 = audioCtx.createOscillator();
+                droneOsc1.type = 'sawtooth';
+                droneOsc1.frequency.setValueAtTime(48, audioCtx.currentTime);
+                droneOsc1.connect(droneGain);
+                droneOsc1.start();
+
+                droneOsc2 = audioCtx.createOscillator();
+                droneOsc2.type = 'sine';
+                droneOsc2.frequency.setValueAtTime(51.5, audioCtx.currentTime);
+                droneOsc2.connect(droneGain);
+                droneOsc2.start();
+
+                isAudioOn = true;
+                btn.textContent = '🔊 Sonido ON';
+            } else {
+                if (droneOsc1) { droneOsc1.stop(); droneOsc1 = null; }
+                if (droneOsc2) { droneOsc2.stop(); droneOsc2 = null; }
+                isAudioOn = false;
+                btn.textContent = '🔇 Sonido OFF';
+            }
+        }
+
+        function playClickSound() {
+            if (!isAudioOn || !audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(110, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(40, audioCtx.currentTime + 0.08);
+            gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.09);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.1);
+        }
+
+        function playEndingSound() {
+            if (!isAudioOn || !audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(85, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(32, audioCtx.currentTime + 0.8);
+            gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.85);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.9);
+        }
+
+        function toggleJsonModal() {
+            const modal = document.getElementById('json-modal');
+            const viewer = document.getElementById('json-viewer');
+            if (modal.classList.contains('hidden')) {
+                viewer.textContent = JSON.stringify(storyData, null, 2);
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } else {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        /**
+         * Obtiene de forma segura la lista de finales desbloqueados en localStorage
+         */
+        function getUnlockedEndings() {
+            try {
+                const raw = localStorage.getItem(STORAGE_ENDINGS_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                if (!Array.isArray(parsed)) return [];
+                const validIds = endingsCatalog.map(e => e.id);
+                return parsed.filter(id => validIds.includes(id));
+            } catch (e) {
+                console.error('Error al leer finales desbloqueados:', e);
+                return [];
+            }
+        }
+
+        /**
+         * Actualiza el contador visual de finales desbloqueados en la cabecera
+         */
+        function updateEndingsCounter() {
+            const unlocked = getUnlockedEndings();
+            if (endingsCounterEl) {
+                endingsCounterEl.textContent = `FINALES DESBLOQUEADOS (${unlocked.length}/${TOTAL_ENDINGS})`;
+            }
+        }
+
+        /**
+         * Guarda un final desbloqueado en localStorage y actualiza el contador
+         */
+        function saveUnlockedEnding(sceneId) {
+            try {
+                const unlocked = getUnlockedEndings();
+                if (!unlocked.includes(sceneId)) {
+                    unlocked.push(sceneId);
+                    localStorage.setItem(STORAGE_ENDINGS_KEY, JSON.stringify(unlocked));
+                }
+            } catch (e) {
+                console.error('Error al guardar final desbloqueado:', e);
+            }
+            updateEndingsCounter();
+        }
+
+        /**
+         * Renderiza una escena de storyData en el cómic interactivo
+         */
+        function renderScene(sceneId) {
+            const scene = storyData[sceneId] || storyData.inicio;
+            try {
+                localStorage.setItem(STORAGE_SCENE_KEY, sceneId);
+            } catch (e) {
+                console.error('Error al guardar la escena actual:', e);
+            }
+
+            badgeEl.textContent = scene.badge;
+            statusEl.textContent = scene.status;
+            speakerEl.textContent = scene.speaker;
+            narrationEl.textContent = scene.text;
+
+            // Mostrar u ocultar el resumen explicativo en los finales
+            if (scene.isEnding && scene.summaryWhat && scene.summaryMeaning) {
+                endingSummaryWhatEl.textContent = scene.summaryWhat;
+                endingSummaryMeaningEl.textContent = scene.summaryMeaning;
+                endingSummaryEl.classList.remove('hidden');
+            } else {
+                endingSummaryEl.classList.add('hidden');
+            }
+
+            // Renderizar las viñetas asimétricas con aparición progresiva
+            panelGridEl.innerHTML = '';
+            (scene.panels || []).forEach((panel, idx) => {
+                const div = document.createElement('div');
+                div.className = `comic-panel panel-animate ${panel.span || 'md:col-span-6 aspect-[4/3]'}`;
+                div.style.animationDelay = `${idx * 0.12}s`;
+                div.innerHTML = `
+                    ${panel.artwork}
+                    <div class="halftone-overlay absolute inset-0"></div>
+                    ${panel.sfx ? `<span class="sfx-dynamic font-comic-title absolute pointer-events-none select-none ${panel.sfxClass || 'top-3 right-3 text-2xl text-red-500'}" style="animation-delay: ${idx * 0.12 + 0.25}s;">${panel.sfx}</span>` : ''}
+                `;
+                panelGridEl.appendChild(div);
+            });
+
+            // Botones de decisión o botón de volver a jugar
+            choicesContainer.innerHTML = '';
+            if (scene.isEnding) {
+                saveUnlockedEnding(sceneId);
+                playEndingSound();
+                restartContainer.classList.remove('hidden');
+            } else {
+                restartContainer.classList.add('hidden');
+                (scene.choices || []).forEach(choice => {
+                    const btn = document.createElement('button');
+                    btn.className = 'choice-btn bg-red-800 hover:bg-red-700 text-white font-bold text-sm sm:text-base px-4 py-3 rounded-sm text-left cursor-pointer';
+                    btn.textContent = `▸ ${choice.text}`;
+                    btn.onclick = () => {
+                        playClickSound();
+                        renderScene(choice.next);
+                    };
+                    choicesContainer.appendChild(btn);
+                });
+            }
+
+            updateEndingsCounter();
+        }
+
+        /**
+         * Inicia el juego limpiando el progreso previo para que la galería
+         * vuelva a estar bloqueada cada vez que se recarga la página
+         */
+        function startGame() {
+            try {
+                localStorage.removeItem(STORAGE_SCENE_KEY);
+                localStorage.removeItem(STORAGE_ENDINGS_KEY);
+            } catch (e) {
+                console.error('Error al reiniciar localStorage al cargar:', e);
+            }
+            updateEndingsCounter();
+            renderScene('inicio');
+        }
+
+        /**
+         * Vuelve a la escena inicial conservando los finales desbloqueados
+         */
+        function playAgain() {
+            renderScene('inicio');
+        }
+
+        /**
+         * Borra el progreso guardado en localStorage y vuelve a la escena inicial
+         */
+        function resetGame() {
+            try {
+                localStorage.removeItem(STORAGE_SCENE_KEY);
+                localStorage.removeItem(STORAGE_ENDINGS_KEY);
+            } catch (e) {
+                console.error('Error al limpiar localStorage:', e);
+            }
+            renderScene('inicio');
+        }
+
+        /**
+         * Abre el modal de la Galería de Finales leyendo desde localStorage
+         */
+        function openGalleryModal() {
+            const modal = document.getElementById('gallery-modal');
+            const grid = document.getElementById('gallery-grid');
+            const progressEl = document.getElementById('gallery-progress');
+            const unlocked = getUnlockedEndings();
+
+            progressEl.textContent = `${unlocked.length} de ${TOTAL_ENDINGS} descubiertos`;
+            grid.innerHTML = '';
+
+            endingsCatalog.forEach((ending, index) => {
+                const isUnlocked = unlocked.includes(ending.id);
+                const card = document.createElement('div');
+
+                if (isUnlocked) {
+                    card.className = 'bg-zinc-800 border-3 border-amber-400 p-4 shadow-[4px_4px_0px_#000] rounded-sm';
+                    card.innerHTML = `
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-[11px] font-bold tracking-widest uppercase text-amber-400">Final #0${index + 1} • Desbloqueado</span>
+                            <span class="text-amber-300 text-sm">★</span>
+                        </div>
+                        <h3 class="font-comic-title text-xl text-white tracking-wider mb-1">${ending.title}</h3>
+                        <p class="font-narration text-xs sm:text-sm text-zinc-200 leading-relaxed">${ending.desc}</p>
+                    `;
+                } else {
+                    card.className = 'bg-black border-3 border-zinc-700 p-4 shadow-[4px_4px_0px_#000] rounded-sm opacity-90';
+                    card.innerHTML = `
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-[11px] font-bold tracking-widest uppercase text-zinc-500">Final #0${index + 1} • Bloqueado</span>
+                            <span class="text-zinc-600 text-sm">🔒</span>
+                        </div>
+                        <h3 class="font-comic-title text-xl text-zinc-500 tracking-wider mb-1">???</h3>
+                        <p class="text-xs text-zinc-400 italic leading-relaxed">Pista: ${ending.hint}</p>
+                    `;
+                }
+
+                grid.appendChild(card);
+            });
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeGalleryModal() {
+            const modal = document.getElementById('gallery-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Arrancar al cargar la ventana
+        window.onload = startGame;
+    </script>
+</body>
+</html>
