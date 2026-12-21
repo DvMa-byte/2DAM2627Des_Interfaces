@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Proceso de Resolución — El Eco del Sótano (Novela Gráfica)</title>
+  <title>Proceso de Resolución — El Eco del Sótano</title>
   <style>
     :root {
       --bg: #0d0d11;
@@ -14,7 +14,6 @@
       --muted: #a1a1b5;
       --accent: #e11d48;
       --accent-soft: rgba(225, 29, 72, 0.14);
-      --gold: #f59e0b;
     }
 
     * {
@@ -33,7 +32,7 @@
     header {
       border-bottom: 2px solid var(--border);
       background: linear-gradient(180deg, #1b0b10 0%, var(--bg) 100%);
-      padding: 3.5rem 1.5rem 2.5rem;
+      padding: 3rem 1.5rem 2.25rem;
       text-align: center;
     }
 
@@ -52,17 +51,15 @@
     }
 
     h1 {
-      font-size: clamp(2rem, 4vw, 3rem);
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
       font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.6rem;
     }
 
     header p {
-      max-width: 720px;
-      margin: 0 auto 1.75rem;
+      max-width: 680px;
+      margin: 0 auto 1.5rem;
       color: var(--muted);
-      font-size: 1.05rem;
     }
 
     .links-bar {
@@ -75,18 +72,11 @@
     .btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      padding: 0.7rem 1.25rem;
+      padding: 0.65rem 1.2rem;
       border-radius: 8px;
       font-weight: 600;
       text-decoration: none;
       font-size: 0.95rem;
-      transition: transform 0.15s ease, opacity 0.15s ease;
-    }
-
-    .btn:hover {
-      transform: translateY(-1px);
-      opacity: 0.92;
     }
 
     .btn-primary {
@@ -101,102 +91,47 @@
     }
 
     main {
-      max-width: 1020px;
+      max-width: 960px;
       margin: 0 auto;
       padding: 2.5rem 1.25rem 4rem;
-    }
-
-    h2 {
-      font-size: 1.65rem;
-      margin: 2.5rem 0 1rem;
-      padding-bottom: 0.5rem;
-      border-bottom: 2px solid var(--border);
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-    }
-
-    h2 span.num {
-      color: var(--accent);
-      font-size: 1.2rem;
-    }
-
-    .intro-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
-      border-radius: 10px;
-      padding: 1.25rem 1.5rem;
-      margin-bottom: 2rem;
-    }
-
-    .timeline {
       display: flex;
       flex-direction: column;
       gap: 2rem;
     }
 
-    .step {
+    .section-title {
+      font-size: 1.55rem;
+      margin-top: 1.5rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.5rem;
+    }
+
+    .shot-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
       overflow: hidden;
     }
 
-    .step-header {
+    .shot-header {
       background: var(--surface-2);
-      padding: 1rem 1.4rem;
+      padding: 0.9rem 1.3rem;
       border-bottom: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .step-title {
-      font-size: 1.15rem;
       font-weight: 700;
-    }
-
-    .step-tag {
-      font-size: 0.78rem;
-      color: var(--gold);
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      padding: 0.2rem 0.65rem;
-      border-radius: 6px;
-      font-weight: 600;
-    }
-
-    .step-body {
-      padding: 1.4rem;
-    }
-
-    .prompt-box {
-      background: #0f0f15;
-      border: 1px solid #2b2b3a;
-      border-radius: 8px;
-      padding: 1rem 1.15rem;
-      margin: 0.9rem 0 1.2rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.88rem;
-      color: #d6d6e7;
-      white-space: pre-wrap;
-    }
-
-    .prompt-label {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
+      font-size: 1.05rem;
       color: #fb7185;
-      font-weight: 700;
-      margin-bottom: 0.35rem;
-      display: block;
+    }
+
+    .shot-body {
+      padding: 1.25rem;
+    }
+
+    .shot-body p {
+      color: var(--text);
+      margin-bottom: 1rem;
     }
 
     figure {
-      margin-top: 1rem;
       border: 1px solid var(--border);
       border-radius: 8px;
       overflow: hidden;
@@ -210,37 +145,17 @@
     }
 
     figcaption {
-      padding: 0.6rem 0.9rem;
-      font-size: 0.85rem;
+      padding: 0.5rem 0.85rem;
+      font-size: 0.82rem;
       color: var(--muted);
-      border-top: 1px solid var(--border);
       text-align: center;
+      border-top: 1px solid var(--border);
     }
 
     .code-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 1.25rem;
-      margin-top: 1.25rem;
-    }
-
-    .code-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.2rem;
-    }
-
-    .code-card h3 {
-      font-size: 1.05rem;
-      margin-bottom: 0.4rem;
-      color: #fb7185;
-    }
-
-    .code-card p {
-      font-size: 0.92rem;
-      color: var(--muted);
-      margin-bottom: 0.75rem;
     }
 
     pre {
@@ -257,7 +172,7 @@
     footer {
       border-top: 1px solid var(--border);
       text-align: center;
-      padding: 2rem 1rem;
+      padding: 1.75rem 1rem;
       color: var(--muted);
       font-size: 0.9rem;
     }
@@ -267,11 +182,8 @@
 
   <header>
     <div class="badge">2º DAM · Desarrollo de Interfaces</div>
-    <h1>El Eco del Sótano — Proceso de Resolución</h1>
-    <p>
-      Documentación cronológica de prompts, iteraciones en IA (Gemini Canvas), capturas de pantalla
-      y arquitectura de código clave para la novela gráfica interactiva de terror.
-    </p>
+    <h1>El Eco del Sótano — Recorrido visual</h1>
+    <p>Narración paso a paso de las 7 capturas de pantalla obtenidas durante el desarrollo con Gemini (modo Canvas) e identificación del código principal.</p>
     <div class="links-bar">
       <a class="btn btn-primary" href="novela_grafica.html">Abrir App Web (Novela Gráfica)</a>
       <a class="btn btn-secondary" href="https://github.com/DvMa-byte/2DAM2627Des_Interfaces" target="_blank" rel="noopener">Repositorio en GitHub</a>
@@ -280,117 +192,101 @@
 
   <main>
 
-    <div class="intro-card">
-      <strong>Resumen del proyecto:</strong> La aplicación <code>novela_grafica.html</code> fue desarrollada de forma iterativa mediante
-      <strong>Gemini (modo Canvas)</strong> para previsualizar cada versión en vivo, y las ilustraciones
-      de las 22 viñetas fueron generadas con IA en formato <code>.jpeg</code> manteniendo una paleta
-      de terror unificada (azul noche, negro y rojo carmesí).
-    </div>
+    <!-- FOTO 1 -->
+    <article class="shot-card">
+      <div class="shot-header">Captura 1 — Prompt inicial</div>
+      <div class="shot-body">
+        <p>En esta primera captura se lanza el prompt inicial a Gemini con el modo Canvas activado, pidiendo una novela gráfica interactiva de terror en formato cómic con modo oscuro, viñetas, cuadro de narración y botones de decisión en un único archivo HTML.</p>
+        <figure>
+          <img src="img_proceso_comic/IA1.png" alt="Captura 1: Prompt inicial en Gemini Canvas" />
+          <figcaption>IA1.png</figcaption>
+        </figure>
+      </div>
+    </article>
 
-    <h2><span class="num">01</span> Evolución por versiones (Prompts y Capturas)</h2>
+    <!-- FOTO 2 -->
+    <article class="shot-card">
+      <div class="shot-header">Captura 2 — Primera vista previa funcional</div>
+      <div class="shot-body">
+        <p>Aquí se muestra el resultado generado en la vista previa interactiva: <em>«El Eco del Sótano»</em> con estética oscura, gráficos vectoriales SVG temporales, la onomatopeya <em>¡TOC... TOC...!</em>, el cuadro del narrador y los 3 finales iniciales.</p>
+        <figure>
+          <img src="img_proceso_comic/IA2.png" alt="Captura 2: Primera vista previa de El Eco del Sótano" />
+          <figcaption>IA2.png</figcaption>
+        </figure>
+      </div>
+    </article>
 
-    <div class="timeline">
+    <!-- FOTO 3 -->
+    <article class="shot-card">
+      <div class="shot-header">Captura 3 — Persistencia con localStorage</div>
+      <div class="shot-body">
+        <p>En la tercera captura se añade <code>localStorage</code> para guardar automáticamente el progreso, junto con el contador de <strong>FINALES DESBLOQUEADOS (0/3)</strong> y el botón <strong>Reiniciar partida</strong> en la cabecera.</p>
+        <figure>
+          <img src="img_proceso_comic/IA3_2.png" alt="Captura 3: Contador de finales y botón reiniciar" />
+          <figcaption>IA3_2.png</figcaption>
+        </figure>
+      </div>
+    </article>
 
-      <!-- PASO 1 -->
-      <article class="step">
-        <div class="step-header">
-          <span class="step-title">Versión 1 — Estructura base y MVP funcional</span>
-          <span class="step-tag">Gemini Canvas · HTML/CSS/JS</span>
-        </div>
-        <div class="step-body">
-          <p>Se solicita una novela gráfica interactiva de terror en formato de cómic con modo oscuro, viñeta central, bocadillo de narración y 2 decisiones conectadas a una estructura JSON inicial con 3 finales.</p>
-          <div class="prompt-box"><span class="prompt-label">Prompt aplicado</span>Crea una aplicación web de una novela gráfica interactiva de terror con formato de cómic en viñetas. Usa HTML, CSS y JavaScript en un único archivo (o separados de forma clara). Debe tener un diseño oscuro (dark mode), un contenedor central que simule una página de cómic con borde grueso, espacio para una imagen de viñeta y un cuadro de texto inferior tipo bocadillo de narración. Añade 2 botones de decisión debajo que permitan avanzar a distintas escenas.</div>
-          <figure>
-            <img src="img_proceso_comic/IA1.png" alt="Prompt inicial de la versión 1 en Gemini Canvas" />
-            <figcaption>Captura 1 (IA1.png): Lanzamiento del prompt inicial en Gemini con modo Canvas.</figcaption>
-          </figure>
-          <figure>
-            <img src="img_proceso_comic/IA2.png" alt="Vista previa inicial de El Eco del Sótano" />
-            <figcaption>Captura 2 (IA2.png): Primera vista previa funcional de «El Eco del Sótano» con SVG vectoriales y 3 finales.</figcaption>
-          </figure>
-        </div>
-      </article>
+    <!-- FOTO 4 -->
+    <article class="shot-card">
+      <div class="shot-header">Captura 4 — Ampliación a 6 finales y estética de viñetas</div>
+      <div class="shot-body">
+        <p>Se envía un nuevo prompt para ampliar la historia a <strong>6 finales diferentes</strong> (bueno, agridulce, malo clásico, bucle temporal, locura y secreto) y mejorar el diseño visual con cuadrículas de múltiples viñetas asimétricas y efectos de aparición.</p>
+        <figure>
+          <img src="img_proceso_comic/IA4_2.png" alt="Captura 4: Prompt para ampliar a 6 finales" />
+          <figcaption>IA4_2.png</figcaption>
+        </figure>
+      </div>
+    </article>
 
-      <!-- PASO 2 -->
-      <article class="step">
-        <div class="step-header">
-          <span class="step-title">Versión 2 — Persistencia de datos con localStorage</span>
-          <span class="step-tag">Almacenamiento · storyData</span>
-        </div>
-        <div class="step-body">
-          <p>Se añade almacenamiento local para recordar la escena actual si se recarga la página, contador de finales desbloqueados, botón de reinicio y organización de la narrativa en el objeto <code>storyData</code>.</p>
-          <div class="prompt-box"><span class="prompt-label">Prompt aplicado</span>Actualiza el Canvas manteniendo la vista previa interactiva en un solo archivo. Añade almacenamiento de datos con localStorage para guardar automáticamente la escena actual en la que está el usuario (por si recarga la página) y un contador de finales desbloqueados en la cabecera, junto con un botón para reiniciar la partida.</div>
-          <figure>
-            <img src="img_proceso_comic/IA3_2.png" alt="Versión 2 con contador de finales y botón reiniciar partida" />
-            <figcaption>Captura 3 (IA3_2.png): Integración de <code>localStorage</code>, contador (0/3) y botón «Reiniciar partida».</figcaption>
-          </figure>
-        </div>
-      </article>
+    <!-- FOTO 5 -->
+    <article class="shot-card">
+      <div class="shot-header">Captura 5 — Audio sintetizado y Galería de Finales</div>
+      <div class="shot-body">
+        <p>En este paso se solicita añadir sonido ambiental y efectos generados en tiempo real mediante <strong>Web Audio API</strong>, además de un modal de <strong>Galería de Finales</strong> que consulta los finales desbloqueados en <code>localStorage</code>.</p>
+        <figure>
+          <img src="img_proceso_comic/IA5_2.png" alt="Captura 5: Prompt de audio y galería de finales" />
+          <figcaption>IA5_2.png</figcaption>
+        </figure>
+      </div>
+    </article>
 
-      <!-- PASO 3 -->
-      <article class="step">
-        <div class="step-header">
-          <span class="step-title">Versión 3 — Ampliación a 6 finales y estética de múltiples viñetas</span>
-          <span class="step-tag">Narrativa ramificada · CSS Grid</span>
-        </div>
-        <div class="step-body">
-          <p>Se expande la historia a 6 finales distintos (bueno, agridulce, malo clásico, bucle temporal, locura y secreto) y se mejora el diseño visual para soportar cuadrículas asimétricas de 2 a 3 viñetas con onomatopeyas flotantes y animaciones <em>fade-in</em>.</p>
-          <div class="prompt-box"><span class="prompt-label">Prompt aplicado</span>Actualiza el Canvas manteniendo la vista previa interactiva en un solo archivo. Haz dos mejoras grandes: Amplía la historia a 6 finales distintos dentro de storyData (añade más escenas y decisiones intermedias para que haya: Final bueno, Final agridulce, Final malo clásico, Final de bucle temporal, Final de locura y Final secreto). Actualiza el contador de la cabecera a FINALES DESBLOQUEADOS (X/6) manteniendo la persistencia en localStorage. Mejora la estética de cómic: haz que cada escena pueda mostrar una cuadrícula de 2 a 3 viñetas asimétricas con bordes gruesos, onomatopeyas flotantes más dinámicas, un sutil efecto de grano oscuro en el fondo y una animación de aparición progresiva (fade-in) al cambiar de escena.</div>
-          <figure>
-            <img src="img_proceso_comic/IA4_2.png" alt="Prompt de ampliación a 6 finales y cuadrícula de viñetas" />
-            <figcaption>Captura 4 (IA4_2.png): Iteración para pasar a 6 finales distintos y mejorar el diseño de viñetas.</figcaption>
-          </figure>
-        </div>
-      </article>
+    <!-- FOTO 6 -->
+    <article class="shot-card">
+      <div class="shot-header">Captura 6 — Versión completa en Canvas</div>
+      <div class="shot-body">
+        <p>La vista previa ya incorpora todas las mejoras anteriores funcionando sin errores: el contador actualizado a <strong>(0/6)</strong>, el botón <strong>Sonido OFF</strong>, el botón <strong>Ver Galería de Finales</strong> y el botón <strong>Reiniciar partida</strong>.</p>
+        <figure>
+          <img src="img_proceso_comic/IA6_2.jpg" alt="Captura 6: Vista previa completa con 6 finales y sonido" />
+          <figcaption>IA6_2.jpg</figcaption>
+        </figure>
+      </div>
+    </article>
 
-      <!-- PASO 4 -->
-      <article class="step">
-        <div class="step-header">
-          <span class="step-title">Versión 4 — Audio sintetizado (Web Audio API) y Galería de Finales</span>
-          <span class="step-tag">Web Audio API · Modal</span>
-        </div>
-        <div class="step-body">
-          <p>Se incorpora un botón de sonido ambiental y efectos sintetizados directamente en JavaScript (sin depender de archivos MP3 externos) y una ventana modal que muestra las 6 tarjetas de finales leyendo de <code>localStorage</code>.</p>
-          <div class="prompt-box"><span class="prompt-label">Prompt aplicado</span>Actualiza el Canvas manteniendo la vista previa interactiva en un solo archivo. Añade el pulido final para la experiencia de terror:
-- Audio ambiental y efectos (Web Audio API): añade un botón de Sonido OFF / Sonido ON en la cabecera que genere mediante JavaScript un zumbido grave inquietante de fondo y pequeños efectos de sonido al tomar una decisión o desbloquear un final.
-- Galería de Finales: añade un botón llamado Ver Galería de Finales que abra una ventana modal leyendo de localStorage. Debe mostrar las 6 tarjetas de los finales: los ya descubiertos con su título y descripción breve, y los que falten en negro con ??? y una pista sutil para desbloquearlos.</div>
-          <figure>
-            <img src="img_proceso_comic/IA5_2.png" alt="Prompt para añadir Web Audio API y Galería de Finales" />
-            <figcaption>Captura 5 (IA5_2.png): Solicitud de audio sintetizado y modal de Galería de Finales.</figcaption>
-          </figure>
-          <figure>
-            <img src="img_proceso_comic/IA6_2.jpg" alt="Vista previa con 6 finales, botón de sonido y galería" />
-            <figcaption>Captura 6 (IA6_2.jpg): Versión completa en Canvas con contador (0/6), «Sonido OFF», «Ver Galería de Finales» y cuadrícula de viñetas.</figcaption>
-          </figure>
-        </div>
-      </article>
+    <!-- FOTO 7 -->
+    <article class="shot-card">
+      <div class="shot-header">Captura 7 — Integración de las imágenes reales (.jpeg)</div>
+      <div class="shot-body">
+        <p>Por último, tras generar las 22 ilustraciones y subirlas a la carpeta <code>img_comic/</code> en GitHub, se lanza el prompt final para sustituir todos los SVG por etiquetas <code>&lt;img&gt;</code> apuntando a los archivos <code>.jpeg</code> reales con <code>object-fit: cover</code>.</p>
+        <figure>
+          <img src="img_proceso_comic/IA7.png" alt="Captura 7: Prompt de integración de imágenes JPEG" />
+          <figcaption>IA7.png</figcaption>
+        </figure>
+      </div>
+    </article>
 
-      <!-- PASO 5 -->
-      <article class="step">
-        <div class="step-header">
-          <span class="step-title">Versión 5 — Integración de 22 imágenes reales (.jpeg)</span>
-          <span class="step-tag">Manejo de archivos · Assets</span>
-        </div>
-        <div class="step-body">
-          <p>Tras generar las 22 ilustraciones de las escenas y subirlas a la carpeta <code>img_comic/</code> en GitHub, se sustituyen los gráficos SVG por etiquetas <code>&lt;img&gt;</code> reales ajustadas con <code>object-fit: cover</code>.</p>
-          <div class="prompt-box"><span class="prompt-label">Prompt aplicado</span>Actualiza el Canvas sustituyendo todos los gráficos SVG de las viñetas en storyData por etiquetas &lt;img&gt; reales que apunten a mi carpeta img_comic/ en formato .jpeg. Mantén intactos el resto de la interfaz, los 6 finales, la persistencia con localStorage, la Galería de Finales y el audio con Web Audio API. Añade CSS con width: 100%; height: 100%; object-fit: cover; display: block; en las imágenes para que encajen perfectamente dentro de cada viñeta sin deformarse.</div>
-          <figure>
-            <img src="img_proceso_comic/IA7.png" alt="Prompt de sustitución de SVG por imágenes reales JPEG" />
-            <figcaption>Captura 7 (IA7.png): Enlazado definitivo de las 22 rutas relativas en <code>img_comic/*.jpeg</code>.</figcaption>
-          </figure>
-        </div>
-      </article>
-
-    </div>
-
-    <h2><span class="num">02</span> Identificación del código principal</h2>
+    <!-- IDENTIFICACIÓN DEL CÓDIGO PRINCIPAL -->
+    <h2 class="section-title">Identificación del código principal</h2>
 
     <div class="code-grid">
 
-      <div class="code-card">
-        <h3>1. Estructura de datos y rutas (<code>storyData</code>)</h3>
-        <p>Actúa como base de datos en memoria: define cada escena, sus viñetas, la ruta de cada imagen en <code>img_comic/</code>, los textos y las decisiones.</p>
-        <pre><code>const storyData = {
+      <!-- 1. BASE DE DATOS / ESTRUCTURA NARRATIVA -->
+      <article class="shot-card">
+        <div class="shot-header">1. Base de datos en memoria (storyData)</div>
+        <div class="shot-body">
+          <p>Al no haber backend ni base de datos externa, todo el guion, los textos, las decisiones y las rutas de las 22 viñetas se centralizan en un objeto JSON llamado <code>storyData</code>.</p>
+          <pre><code>const storyData = {
   inicio: {
     titulo: "La Casa de las Sombras",
     panels: [
@@ -404,12 +300,15 @@
     ]
   }
 };</code></pre>
-      </div>
+        </div>
+      </article>
 
-      <div class="code-card">
-        <h3>2. Almacenamiento de datos (<code>localStorage</code>)</h3>
-        <p>Guarda de forma persistente en el navegador la escena actual y el array de finales desbloqueados para no perder el progreso al recargar.</p>
-        <pre><code>function saveState() {
+      <!-- 2. ALMACENAMIENTO DE DATOS -->
+      <article class="shot-card">
+        <div class="shot-header">2. Almacenamiento de datos (localStorage)</div>
+        <div class="shot-body">
+          <p>Persistencia en el lado del cliente. <code>setItem()</code> guarda la escena actual y el array de finales desbloqueados en formato JSON para que el progreso no se pierda al recargar el navegador, y <code>getItem()</code> lo recupera al abrir la web.</p>
+          <pre><code>function saveState() {
   localStorage.setItem("eco_escena", currentScene);
   localStorage.setItem("eco_finales",
     JSON.stringify(unlockedEndings));
@@ -421,12 +320,15 @@ function loadState() {
     localStorage.getItem("eco_finales") || "[]"
   );
 }</code></pre>
-      </div>
+        </div>
+      </article>
 
-      <div class="code-card">
-        <h3>3. Manejo de archivos e imágenes</h3>
-        <p>Carga las imágenes externas almacenadas en la carpeta <code>img_comic/</code> mediante rutas relativas y renderiza dinámicamente las viñetas en el DOM.</p>
-        <pre><code>scene.panels.forEach(panel => {
+      <!-- 3. MANEJO DE ARCHIVOS -->
+      <article class="shot-card">
+        <div class="shot-header">3. Manejo de archivos e imágenes</div>
+        <div class="shot-body">
+          <p>En lugar de incrustar código SVG, la función recorre las viñetas de la escena activa y genera etiquetas <code>&lt;img&gt;</code> dinámicas apuntando a los archivos <code>.jpeg</code> externos de la carpeta <code>img_comic/</code> mediante rutas relativas.</p>
+          <pre><code>scene.panels.forEach(panel => {
   const img = document.createElement("img");
   img.src = panel.img; // ej: img_comic/inicio_1.jpeg
   img.style.width = "100%";
@@ -434,17 +336,21 @@ function loadState() {
   img.style.objectFit = "cover";
   panelEl.appendChild(img);
 });</code></pre>
-      </div>
+        </div>
+      </article>
 
-      <div class="code-card">
-        <h3>4. Síntesis de audio (Web Audio API)</h3>
-        <p>Genera el zumbido de fondo de terror y los efectos sonoros de clic en tiempo real usando osciladores nativos del navegador.</p>
-        <pre><code>const audioCtx = new (window.AudioContext ||
+      <!-- 4. AUDIO SINTETIZADO -->
+      <article class="shot-card">
+        <div class="shot-header">4. Audio sintetizado (Web Audio API)</div>
+        <div class="shot-body">
+          <p>Crea un contexto de audio nativo en el navegador y usa osciladores para generar el zumbido de fondo de terror y los efectos sonoros en tiempo real, evitando depender de archivos MP3 externos que puedan fallar.</p>
+          <pre><code>const audioCtx = new (window.AudioContext ||
   window.webkitAudioContext)();
 const osc = audioCtx.createOscillator();
 osc.type = "sawtooth";
 osc.frequency.setValueAtTime(55, audioCtx.currentTime);</code></pre>
-      </div>
+        </div>
+      </article>
 
     </div>
 
